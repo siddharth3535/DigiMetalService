@@ -1,0 +1,38 @@
+{\rtf1\ansi\deff0
+{\fonttbl{\f0 Times New Roman;}{\f1 Arial;}}
+{\colortbl;\red0\green0\blue0;\red0\green0\blue255;}
+\viewkind4\uc1\pard\cf1\f1\fs32\b DigiMetalService (Software Requirements Specification)\b0\fs24\par
+\par
+\b 1. Introduction\b0\par
+The DigiMetalService microservice provides a centralized integration layer between Dhani Wallet and third-party Digital Metal providers (Augmont/SafeGold).\par
+\par
+\b 2. Core Features\b0\par
+- User Management (KYC, Bank, Address)\par
+- Real-time Metal Rates Synchronization\par
+- Transactions (Buy, Sell, Redeem, Transfer)\par
+- Automated Invoice & Passbook Generation\par
+- \b Distributed Token Caching (Redis)\b0 : Ensures rate-limit compliance across multi-server clusters.\par
+- \b Interactive API Docs\b0 : Integrated OpenAPI 3.0 (Swagger UI).\par
+\par
+\b 3. Security Highlights\b0\par
+- AOP-based PII Masking (PAN, Aadhar, Mobile, Email)\par
+- Professional SLF4J logging with API execution timers\par
+\par
+\pard\cf1\f1\fs32\b Release Notes (v1.2.0)\b0\fs24\par
+\par
+- \b NEW:\b0  Professional OpenAPI/Swagger documentation interface.\par
+- \b NEW:\b0  Distributed Redis-based session/token management.\par
+- Initial release with Augmont Sandbox integration.\par
+- Upgraded to Spring Boot 3.5.7 and Java 17.\par
+\par
+\pard\cf1\f1\fs32\b API Documentation (Samples)\b0\fs24\par
+\par
+\b Interactive Swagger UI: http://localhost:8080/swagger-ui.html\b0\par
+\par
+\b 1. GET /master-data/rates\b0\par
+Response: \f0\fs20\cf2 {"success": true, "goldBuyRate": 6050.25, "goldSellRate": 5900.00}\f1\fs24\cf1\par
+\par
+\b 2. POST /transactions/buy\b0\par
+Request: \f0\fs20\cf2 {"userId": "DHANI-USER-1002", "metalType": "GOLD", "amount": 1000.0}\f1\fs24\cf1\par
+Response: \f0\fs20\cf2 {"success": true, "transactionId": "AUG-BUY-9928374", "invoiceUrl": "..."}\f1\fs24\cf1\par
+}
